@@ -1,0 +1,30 @@
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local machine files
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Competition source data stays local by default
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Large model checkpoints and temporary solver output
+*.pkl
+*.joblib
+*.ckpt
+*.pt
+*.h5
+*.log
+tmp/

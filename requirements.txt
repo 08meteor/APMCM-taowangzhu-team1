@@ -1,0 +1,8 @@
+# Core analysis stack. Pin tested versions after the team selects one runtime.
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+
+# Kaiwu SDK is installed separately according to the contest platform's supported environment.
