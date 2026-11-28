@@ -9,6 +9,7 @@
 | 代理模型 | modeling/surrogate/train_surrogate.py | 以 (A,B) 为组做重复交叉验证，选择 Ridge 代理模型，验证 03 并预测无标签 04 |
 | QUBO | modeling/qubo/analyze_qubo.py | 将二次代理精确写成 Q2/Q3 QUBO，枚举 one-hot 罚项，检查 Kaiwu Ising 转换与整数精度 |
 | 离线求解 | modeling/solver/offline_sampling.py | 使用全精度 QUBO 的单比特 Metropolis 退火作本地基准，并与精确穷举对照 |
+| SPQC 结果复核 | modeling/solver/audit_spqc_result.py | 校验提交矩阵、复算平台能量、解码自旋并核对 one-hot 可行性 |
 | 标签预算 | modeling/evaluation/budget_replay.py | 在按 (A,B) 留出的候选池上比较随机、静态排序、EI 与枚举策略 |
 | 匹配退火 | modeling/evaluation/matched_sa.py | 使用同候选池、同随机种子与预算，评估受约束退火策略 |
 | 稳健性 | modeling/evaluation/robustness.py | 分析罚系数、量化位宽、模型种子、训练规模和代理阈值敏感性 |
@@ -24,6 +25,7 @@
     python modeling/surrogate/train_surrogate.py
     python modeling/qubo/analyze_qubo.py
     python modeling/solver/offline_sampling.py
+    python modeling/solver/audit_spqc_result.py --matrix PATH_TO_UPLOADED_INT8_MATRIX.csv --source-matrix modeling/results/qubo/tables/M4_Q3_Ising_8bit_integer.csv --candidate-pool modeling/results/qubo/tables/M4_Q3_full_pool_排名与标签.csv --result-json PATH_TO_PLATFORM_RESULT.json --output-dir modeling/results/spqc_audit
     python modeling/evaluation/budget_replay.py
     python modeling/evaluation/matched_sa.py --project . --output modeling/results/matched_sa
     python modeling/evaluation/robustness.py
@@ -34,4 +36,4 @@ budget_replay.py 生成 matched_sa.py 所需的基准记录。robustness.py 依�
 
 基础分析依赖列在仓库根目录的 requirements.txt。QUBO 分析中的 Ising 矩阵转换使用 Kaiwu SDK。请按竞赛平台说明在本地单独安装受支持的 SDK。SDK 不包含在本仓库，SPQC 任务凭证也不得放入代码或 GitHub Secrets。offline_sampling.py 和预算实验使用本地经典退火或解析枚举，并不提交量子云任务。
 
-论文中记录的硬件返回值是一次独立平台任务。仓库脚本不包含结果附件或平台任务标识，离线模拟结果也不能标作硬件结果。
+SPQC 结果复核工具只读取你提供的平台矩阵导出、结果 JSON 和候选池，不会登录或提交平台任务。结果表中的公开 V 值仅供事后核对，不构成独立盲测成绩。

@@ -4,7 +4,7 @@
 
 ## 项目入口
 
-- [算法代码与复现顺序](docs/algorithm_pipeline.md)：代理模型、QUBO、本地求解、预算实验和稳健性分析的运行说明。
+- [算法代码与复现顺序](docs/algorithm_pipeline.md)：代理模型、QUBO、本地求解、SPQC 结果复核、预算实验和稳健性分析的运行说明。
 - [项目架构](docs/project_architecture.md)：目录职责与协作约定。
 - [建模路线](docs/modeling_plan.md)：Problem 1、2、3 的数据与方法路线。
 - [数据说明](data/README.md)：本地数据清单、标签定义和可复现性规则。
