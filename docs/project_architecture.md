@@ -22,6 +22,8 @@
 │   ├── project_architecture.md
 │   ├── modeling_plan.md
 │   └── decisions/                # 重要口径和决定记录
+├── skills/
+│   └── apmcm-problem-d/           # 与当前模型和证据边界同步的 Codex skill
 ├── modeling/
 │   ├── data_audit/               # 字段、缺失、重复、切分与标签检查
 │   ├── features/                 # 成分编码和可用描述符
@@ -62,8 +64,9 @@ data/raw -> modeling/data_audit -> data/processed -> modeling/features
 - `modeling/features/` 负责将 A/B/X 与推理时可用的元素描述符转成模型输入。
 - `modeling/surrogate/` 负责按固定数据切分训练和验证 \(\hat V\)，输出模型卡片和预测接口。
 - `modeling/qubo/` 将候选评分转成二次目标，并分别写明 Q2 与 Q3 的 one-hot 约束。
-- `modeling/solver/` 负责 Kaiwu 兼容、硬件系数缩放、求解调用、样本数与时间记录。
+- `modeling/solver/` 负责 Kaiwu QUBO 适配、本地经典模拟退火、精度敏感性和运行记录；不把本地 SA 写成量子硬件实验。
 - `modeling/evaluation/` 区分回归误差、低分候选排序、盲池结果及资源成本。
+- `skills/apmcm-problem-d/SKILL.md` 约束后续 AI 协作时的数据、算法、QUBO 与结论口径，并应随代码方案更新。
 - `scripts/` 只放协调上述模块的入口，不复制核心算法。
 
 ## 命名与记录

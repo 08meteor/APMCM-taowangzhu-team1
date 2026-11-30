@@ -1,3 +1,3 @@
 # 定量图表
 
-图表由脚本从可追溯的数据/结果表生成。绘图脚本放 `scripts/`，工作图放 `outputs/`；最终选入论文的图复制到 `paper/figures/` 并记录源脚本和数据版本。不要用生成式图像替代定量图表。
+`scripts/figures.py` 从 `modeling/results/` 的可追溯 CSV 生成定量图，输出到 `charts/outputs/`。审定后再复制采用的版本到 `paper/figures/`，并记录源脚本、代码提交和数据版本。不要用生成式图像替代定量图表。

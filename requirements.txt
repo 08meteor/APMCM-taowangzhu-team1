@@ -1,8 +1,10 @@
-# Core analysis stack. Pin tested versions after the team selects one runtime.
-numpy
-pandas
-scikit-learn
-matplotlib
-seaborn
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.7.2
+lightgbm==4.7.0
+xgboost==3.4.1
+matplotlib==3.10.3
 
-# Kaiwu SDK is installed separately according to the contest platform's supported environment.
+# Kaiwu SDK 1.4.3 is distributed separately by the contest platform.
+# Install it only from the official package; local SA may also require activation.
